@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Estimation du prix d'un logement</title>
+</head>
+<body>
+    <h1>Estimation du prix d'un logement</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Estimer le prix</button>
+    </form>
+
+    {% if prix %}
+        <h2>Prix estimé : {{ prix|floatformat:0 }}</h2>
+        {% if surface_estimee %}
+            <p><em>⚠️ Surface non renseignée : cette estimation est moins fiable.</em></p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

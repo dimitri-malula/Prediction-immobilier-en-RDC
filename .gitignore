@@ -1,0 +1,7 @@
+﻿.venv/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+db.sqlite3
